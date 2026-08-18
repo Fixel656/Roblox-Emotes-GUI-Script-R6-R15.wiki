@@ -1,10 +1,8 @@
-<p align="center">
- <img width="250" height="140" alt="EmoterLogo4" src="https://github.com/user-attachments/assets/310058f6-c9ed-4321-84ed-853f696ba468" />
-</p>
+# Emoter GUI
 
 Emoter is a FE GUI with a lot of animations you can play while moving, sitting or other things.
 
-### What this Gui can do?
+### What Emoter can do?
 - Play FE animations, of course (**43** R6 animations AND more than **100** R15 animations)
 - Highly configurable Button and animation functions
 - Abibily to change animation speed. The number you write in the window is adding to the default speed, 
@@ -31,3 +29,19 @@ I'm going to make a video about how this script works.<br/>
    This script was based on Energize by illremember. Original: https://github.com/IlikeyocutgHAH12/FEEGGEG/blob/main/%5BFE%5D%20Energize%20Animation%20Gui.txt<br/>
 <br/>
 
+# AIDD (AnimationIdDetector)
+  Animation Id detectormade to look and add Animations for games and other things.<br/>
+<br>
+
+### What AIDD can do?
+- Detect animation Character currently playing or Animation object (Name, Id and Priority if detecting from Character)
+- Choose Character do detect anims from By entering it's Name or write a path to it (game.workspace.Rig)
+- Chose a path to search for Anim Objects in
+- Preview detected anims
+- Name and Id are copyable so you dont need to write it yourself
+- Save and EXPORT anims to file as KeyframeSequences (KeyframeSequence will have it's Animation Id as Attribute)
+- Easily add animations to Emoter GUI files
+
+### Video
+I'm going to make a video about how this script works.<br/>
+<br/>
