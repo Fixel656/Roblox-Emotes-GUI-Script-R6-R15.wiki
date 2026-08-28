@@ -8,9 +8,9 @@ All data stored in:<br>
 
 - Files in SpecificGameAnimations folder in my Github repository
 - Files in (Workspace folder of your executor)/EmoterData/SpecificAnims
-- CustomAnims.lua file in (Workspace folder of your executor)/EmoterData<br>
+- CustomAnims.json file in (Workspace folder of your executor)/EmoterData<br>
 
-  Each file in these folders made for each game and NECESSARILY need to have an GameId of a game in name of file you need (Except for CustomAnims.lua file, it was made for animations playable on ANY game an dyou need to made this file by yourself)<br>
+  Each file in these folders made for each game and NECESSARILY need to have an GameId of a game in name of file you need (Except for CustomAnims.json file, it was made for animations playable on ANY game an dyou need to made this file by yourself)<br>
   and formated as JSON.<br>
 <br>
 
@@ -22,7 +22,7 @@ All data stored in:<br>
   - "ToolIdleAnims": Another white list of animations that will be always played even if you playing an emote. Made mostly for animations whe you just holding tool (You can turn it off in settings as well).
   - "EmoteWheelEmotes": Category with emotes you want to set for your emote wheel.<br>
 <br>
-Also, "EmoteWheelEmotes" Category in CustomAnims.lua file is separated by two other Categories: "R6EmoteWheelEmotes" and "R15EmoteWheelEmotes". First one is for R6 anims and second one is for R15.<br>
+Also, "EmoteWheelEmotes" Category in CustomAnims.json file is separated by two other Categories: "R6EmoteWheelEmotes" and "R15EmoteWheelEmotes". First one is for R6 anims and second one is for R15.<br>
 <br>
 All data in files looks like this:
     
@@ -54,7 +54,7 @@ Each Emote in this category looks like this:<br>
 
 2. ButtonText: Text shown on Button in GUI.<br>
 
-3. ScrollingFrameType: Type of ScrollingFrame on which the button will be located: R6, R15, or Spec (Specific). R6 and R15 ScrollingFrames are frames with default emotes or emotes playable on ALL games. Not recommended for SGA, better use it for CustomAnims.lua file. 
+3. ScrollingFrameType: Type of ScrollingFrame on which the button will be located: R6, R15, or Spec (Specific). R6 and R15 ScrollingFrames are frames with default emotes or emotes playable on ALL games. Not recommended for SGA, better use it for CustomAnims.json file. 
 Spec is Scrolling frame made specially for SGA <br>
 
 4. LayoutOrder: Layout Order of GUI, Group of Emotes in which animation will be located (1 - Dances, 2 - Actions, 3 - Walk&Run, 4 - Weird, 5 - Poses&Idles, 6 - Attack) <br>
@@ -67,13 +67,15 @@ Spec is Scrolling frame made specially for SGA <br>
 
 8. AnimationType: Type of animation. It's actually kinda complicated, because words in it works like tags.<br>
  - Priority: "PriorLow" sets priority to Action3, "PriorHigh" sets priority to Action4. If you don't know what that means, go to official Roblox documentation: https://create.roblox.com/docs/reference/engine/classes/AnimationTrack<br>
- - Pause: If you type "Pause" word in string, it will pause animation after 1 second, whick is useful for some animations (Used in DeathRagdoll for R15 and Scared for R6). the problem is that there's a lot of animations that need other time to pause, so maybe i will update it someday<br>
+ - Pause: If you type "Pause" word in string, it will automatically pause in the TimePosition of seconds you type right after "Pause" word (Default is 1), whick is useful for some animations (Used in DeathRagdoll for R15 and Scared for R6).<br>
+ - Running: This type with "Running" word makes animation play when your character is running and stops when it standing. Also, the speed of animation is equivalent to your character's speed (in settings you always can disable stopping animation when character is jumping/falling or climbing). The number you type right after "Running" word is a minimum WalkSpeed required for animation to play (very helpful when you add Sprint animations).
+ - Idle: This type makes the opposite: animation is playing when standing and stops when moving.
 
 9. AnimationLoop: Loop value of animation. if set to false, you can loop it by right mouse button.<br>
 <br>
 
 ### DefaultAnims, ToolActionAnims and ToolIdleAnims
-"DefaultAnims", "ToolActionAnims" and "ToolIdleAnims" Categories only need AnimationId<br>
+"DefaultAnims", "ToolActionAnims" and "ToolIdleAnims" Categories only need AnimationId or name of animation<br>
 <br>
 
 ### EmoteWheelEmotes
@@ -95,13 +97,23 @@ When making your own file, remember:<br>
 <br>
 Recently to make creating file easier i made an update for AIDD (AnimationId Detector), named SaveToEmoter. Now you can use it to add animations!<br>
 <br>
-<img width="513" height="492" alt="Безымянный" src="https://github.com/user-attachments/assets/66197973-1963-4065-877c-89d54ab30502" /><br>
+<img width="513" height="492" alt="image" src="https://github.com/user-attachments/assets/86cbd749-60b6-4482-89db-24ad3dbdae89" /><br>
 <br>
 To find out which part is responsible for what, you can just hover on it<br>
 <img width="174" height="70" alt="image" src="https://github.com/user-attachments/assets/eee2dd7d-e01f-4548-9232-c044cee52e83" /><br>
 <br>
 With this function you don't need to add files and animations through files. It creates file with Id and game's name automatically!<br>
-The only problem is the fact that it doesn't support CustomAnims.lua file. You'll need to do everything for it manually.<br>
+The only problem is the fact that it doesn't support CustomAnims.json file. You'll need to do everything for it manually.<br>
+**Tip:** If you want to find and extract animations from character in some shop (for example), i could recommend you using [Dex++](https://github.com/AZYsGithub/DexPlusPlus), a powerful explorer script. With it you can find character you need and either type a path to it in AIDD GUI or just rename it to some special name so AIDD will be easier to find it. Just make sure not to brake the game while renaming 
 <br>
+### File loading priority
+There are 4 files which are loading along with script. They are processing in this order:<br>
+ 1. AdditionalAnims file from Github (This file is loading animations i add for R15)
+ 2. CustomAnims.json file in your EmoterData folder
+ 3. SGA file from Github
+ 4. SGA file from your EmoterData/SpecificAnims folder<br>
+
+(Loading of any of these files can be disabled in settings)<br>
+It means that all animations from your local SGA file will rewrite animations and their types with same ButtonName, same with EmoteWheelEmotes<br>
 ## Comunication
 After you make a file, you can always send it to [Discussions](https://github.com/Fixel656/Roblox-Emotes-GUI-Script-R6-R15/discussions/categories/your-sga-specific-game-animations) so i can add it to Github!
