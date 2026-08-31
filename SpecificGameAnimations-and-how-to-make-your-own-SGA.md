@@ -38,8 +38,12 @@ All data in files looks like this:
 		["180435792", "13772468608"],
 	"ToolIdleAnims": 
 		["13772468608"],
-	"EmoteWheelEmotes": 
-		["R6Wave", "SpecFrontflip", "SpecRambunctious", "SpecRussianKick", "SpecBunnyHop", "SpecNosferatuRun", "SpecParanormalSwag", "SpecChickenDance"]
+	"EmoteWheelEmotes": {
+"Emote1": "R6Wave", "Emote2": "SpecFrontflip", "Emote3": "SpecRambunctious", "Emote4": "SpecRussianKick", "Emote5": "SpecBunnyHop", "Emote6": "SpecNosferatuRun", "Emote7": "SpecNosferatuFly", "Emote8": "SpecChickenDance"
+	},
+	"AdditionalData": {
+		"DefaultWalkSpeed": 24, "AnimationHandlerName": "Animator"
+	}
 }
 ```
 
@@ -83,7 +87,9 @@ To set emotes for Emote Wheel you need to type ButtonName and ScrollinFrameType 
 <img width="127" height="47" alt="image" src="https://github.com/user-attachments/assets/22c352aa-1e80-479b-9edd-fc8073b22fa4" /><br>
 ("R6" is ScrollingFrameType, "Wave" is ButtonName)<br>
 <br>
-IMPORTANT! You need to have ALL 8 names inside this category (like i showed before). Otherwise you will break the script!
+
+### AdditionalData
+This category has only 2 values available for now: "DefaultWalkSpeed" and "AnimationHandlerName". First one is a default speed of character in game you making SGA for. And second one is a name of Animation handler script in case if game uses other script for playing animations, so you can disable it later in options of my script You can use [Dex++](https://github.com/AZYsGithub/DexPlusPlus) to find this script (works only for script located in Character for now)
 
 ## Making your own file
 <br>
