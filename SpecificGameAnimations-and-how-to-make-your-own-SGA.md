@@ -97,7 +97,9 @@ When making your own file, remember:<br>
 - Your file need to have GameId in it's name, after that you can type (almost) whatever you want (except for "-" sings, if i get it right). To get it, you can launch Emoter in game you want and go to Dev Console (F9) and find this string:<br>
 <br>
 
-`"[SpecGameAnims Github]: Searching Anims file in Github for game 7623259179`<br>
+`Game Id: 7623259179`<br>
+or<br>
+`"[SpecGameAnims Github]: Searching Anims file in Github for game 7623259179` (if you enabled "Show Debug Information" setting)<br>
 <br>
 "7623259179" is a GameId you need<br>
 <br>
